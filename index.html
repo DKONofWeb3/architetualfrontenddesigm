@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GabyR Architectural Studio – Mixed-Use Urban Concept</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ========== BASE RESET ========== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #020617;
+      --bg-soft: #050816;
+      --bg-card: rgba(15, 23, 42, 0.9);
+      --accent: #3dd6b7;
+      --accent-soft: rgba(61, 214, 183, 0.1);
+      --accent-alt: #60a5fa;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border-soft: rgba(148, 163, 184, 0.4);
+      --radius-lg: 18px;
+      --shadow-soft: 0 22px 60px rgba(0, 0, 0, 0.75);
+      --transition-fast: 220ms ease;
+      --transition-med: 450ms ease;
+      --max-width: 1100px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Inter", sans-serif;
+      background:
+        radial-gradient(circle at top left, #0b1220 0, #020617 52%, #020617 100%);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========== LAYOUT ========== */
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin: -12px -16px 24px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        90deg,
+        rgba(2, 6, 23, 0.96),
+        rgba(2, 6, 23, 0.78)
+      );
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 20% 0, #3dd6b7 0, #0f172a 42%, #020617 100%);
+      border: 1px solid rgba(61, 214, 183, 0.6);
+      box-shadow: 0 0 22px rgba(61, 214, 183, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      color: #ecfdf5;
+    }
+
+    .brand-text-main {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    nav a {
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        color var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast),
+        transform var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      border-color: rgba(51, 65, 85, 0.8);
+      background: rgba(15, 23, 42, 0.85);
+      transform: translateY(-1px);
+    }
+
+    nav a.active {
+      background: var(--accent);
+      color: #020617;
+      border-color: rgba(61, 214, 183, 0.9);
+    }
+
+    .primary-btn {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #020617;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow:
+        0 0 0 1px rgba(61, 214, 183, 0.7),
+        0 18px 40px rgba(0, 0, 0, 0.9);
+      cursor: pointer;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      background: #54e3c5;
+      box-shadow:
+        0 0 0 1px rgba(61, 214, 183, 0.7),
+        0 24px 55px rgba(0, 0, 0, 1);
+    }
+
+    /* ========== HERO (Parallax) ========== */
+    .hero {
+      position: relative;
+      min-height: 72vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: center;
+      padding-top: 20px;
+      margin-bottom: 40px;
+      overflow: hidden;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 2;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(61, 214, 183, 0.8);
+    }
+
+    .hero h1 {
+      font-size: 33px;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 26rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .secondary-link {
+      font-size: 12px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .secondary-link:hover {
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .secondary-link svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-note strong {
+      color: var(--text);
+    }
+
+    /* Parallax visual */
+    .hero-visual {
+      position: relative;
+      height: 320px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top, #020617, #000 80%);
+      box-shadow: var(--shadow-soft);
+      isolation: isolate;
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+
+    .layer-sky {
+      background:
+        radial-gradient(circle at 10% 0, rgba(96, 165, 250, 0.3), transparent 50%),
+        radial-gradient(circle at 80% 0, rgba(61, 214, 183, 0.18), transparent 55%);
+      opacity: 0.7;
+    }
+
+    .layer-city {
+      background:
+        linear-gradient(to top, #020617 0, transparent 26%),
+        repeating-linear-gradient(
+          -8deg,
+          rgba(15, 23, 42, 0.95) 0,
+          rgba(15, 23, 42, 0.95) 12px,
+          rgba(30, 64, 175, 0.65) 13px,
+          rgba(15, 23, 42, 0.95) 26px
+        );
+      clip-path: polygon(0 100%, 0 42%, 20% 30%, 35% 48%, 55% 32%, 72% 52%, 100% 40%, 100% 100%);
+      opacity: 0.9;
+    }
+
+    .layer-green {
+      background:
+        radial-gradient(circle at 15% 80%, rgba(22, 163, 74, 0.9), transparent 50%),
+        radial-gradient(circle at 70% 82%, rgba(34, 197, 94, 0.9), transparent 48%),
+        radial-gradient(circle at 40% 100%, rgba(16, 185, 129, 0.7), transparent 55%);
+      clip-path: polygon(0 100%, 0 68%, 28% 76%, 52% 73%, 73% 78%, 100% 70%, 100% 100%);
+      opacity: 0.95;
+    }
+
+    .hero-overlay-card {
+      position: absolute;
+      inset: auto 14px 14px auto;
+      width: 210px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 10px 11px;
+      font-size: 11px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-overlay-card strong {
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .hero-overlay-chip {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #bbf7d0;
+      border: 1px solid rgba(74, 222, 128, 0.6);
+      justify-self: flex-start;
+    }
+
+    /* ========== SECTIONS GENERIC ========== */
+    section {
+      margin-bottom: 42px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .section-heading-row h2 {
+      font-size: 20px;
+    }
+
+    .section-heading-row p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 26rem;
+    }
+
+    /* ========== BLUEPRINT (SVG Line Drawing) ========== */
+    .blueprint-card {
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 12px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .blueprint-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .blueprint-copy p + p {
+      margin-top: 10px;
+    }
+
+    .blueprint-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .blueprint-tag {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      font-size: 11px;
+    }
+
+    .blueprint-visual {
+      background: radial-gradient(circle at top, #020617, #020617 40%, #000 100%);
+      border-radius: 14px;
+      border: 1px solid rgba(30, 64, 175, 0.7);
+      padding: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blueprint-visual::before {
+      content: "Schematic Massing – Demo";
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(148, 163, 184, 0.8);
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      max-width: 360px;
+      display: block;
+      margin: 24px auto 6px;
+    }
+
+    .blueprint-svg path,
+    .blueprint-svg rect {
+      fill: none;
+      stroke: rgba(148, 163, 184, 0.9);
+      stroke-width: 1.1;
+      stroke-dasharray: 450;
+      stroke-dashoffset: 450;
+      transition: stroke-dashoffset 1.4s ease-out;
+    }
+
+    .blueprint-svg.draw path,
+    .blueprint-svg.draw rect {
+      stroke-dashoffset: 0;
+    }
+
+    .blueprint-caption {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    /* ========== STORY PANELS (Fade + Slide) ========== */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .story-panel {
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 12px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .story-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .story-panel span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .story-graphic {
+      height: 56px;
+      border-radius: 12px;
+      margin-top: 10px;
+      background:
+        linear-gradient(to right, rgba(61, 214, 183, 0.18), transparent),
+        linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.4));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .story-graphic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(148, 163, 184, 0.18) 0,
+          rgba(148, 163, 184, 0.18) 1px,
+          transparent 4px,
+          transparent 7px
+        );
+      opacity: 0.75;
+      mix-blend-mode: screen;
+    }
+
+    /* ========== MASK REVEAL GALLERY ========== */
+    .mask-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mask-item {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top, #020617, #000 80%);
+      overflow: hidden;
+      position: relative;
+      padding: 10px;
+    }
+
+    .mask-inner {
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      height: 140px;
+    }
+
+    .mask-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.6),
+          rgba(34, 197, 94, 0.6)
+        ),
+        linear-gradient(
+          45deg,
+          rgba(15, 23, 42, 1),
+          rgba(15, 23, 42, 0.2)
+        );
+      background-size: cover;
+      background-position: center;
+      clip-path: circle(0% at 50% 50%);
+      transition: clip-path 1.4s var(--transition-med);
+    }
+
+    .mask-item.visible .mask-inner::before {
+      clip-path: circle(140% at 50% 50%);
+    }
+
+    .mask-label {
+      position: absolute;
+      left: 14px;
+      bottom: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      color: var(--muted);
+    }
+
+    .mask-caption {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ========== INTERACTIVE MASTERPLAN ========== */
+    .masterplan {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    .masterplan-visual {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top, #020617, #000 80%);
+      border: 1px solid var(--border-soft);
+      padding: 14px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .mp-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1.4fr 1fr;
+      grid-auto-rows: 90px;
+      gap: 8px;
+    }
+
+    .mp-zone {
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.55);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast),
+        border-color var(--transition-fast),
+        background var(--transition-fast);
+    }
+
+    .mp-zone::before {
+      content: attr(data-label);
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      color: var(--muted);
+    }
+
+    .mp-zone[data-type="residential"] {
+      background: linear-gradient(
+        135deg,
+        rgba(59, 130, 246, 0.18),
+        rgba(15, 23, 42, 0.95)
+      );
+    }
+
+    .mp-zone[data-type="commercial"] {
+      background: linear-gradient(
+        135deg,
+        rgba(244, 114, 182, 0.2),
+        rgba(15, 23, 42, 0.95)
+      );
+    }
+
+    .mp-zone[data-type="green"] {
+      background: linear-gradient(
+        135deg,
+        rgba(34, 197, 94, 0.24),
+        rgba(15, 23, 42, 0.95)
+      );
+    }
+
+    .mp-zone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.6;
+      mix-blend-mode: screen;
+      background:
+        radial-gradient(circle at 20% 0, rgba(96, 165, 250, 0.4), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(34, 197, 94, 0.4), transparent 40%);
+      transition: opacity var(--transition-fast);
+    }
+
+    .mp-zone.active,
+    .mp-zone:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+      border-color: rgba(251, 191, 36, 0.9);
+      background-position: 0 0;
+    }
+
+    .mp-zone.active::after,
+    .mp-zone:hover::after {
+      opacity: 1;
+    }
+
+    .masterplan-meta {
+      margin-top: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .masterplan-copy {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .masterplan-copy h3 {
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .masterplan-copy p + p {
+      margin-top: 8px;
+    }
+
+    .mp-detail {
+      margin-top: 12px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 12px;
+    }
+
+    .mp-detail-title {
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+
+    .mp-detail-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* ========== CONTACT / FOOTER ========== */
+    .contact-card {
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      padding: 16px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .contact-card strong {
+      color: var(--text);
+    }
+
+    .contact-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .contact-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: rgba(15, 23, 42, 0.95);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ========== ANIMATIONS / SCROLL ========== */
+    .fade-in-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity var(--transition-med),
+        transform var(--transition-med);
+    }
+
+    .fade-in-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: auto;
+      }
+
+      .hero-visual {
+        order: -1;
+        height: 260px;
+      }
+
+      .blueprint-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .masterplan {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .story-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mask-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        position: static;
+        flex-wrap: wrap;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .page {
+        padding-inline: 14px;
+      }
+
+      .hero h1 {
+        font-size: 27px;
+      }
+
+      .story-grid,
+      .mask-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-visual {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <div class="brand-text-main">GabyR Architectural Studio</div>
+          <div class="brand-text-sub">Mixed-use · Urban · Community-focused</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#hero">Overview</a>
+        <a href="#blueprint">Blueprint</a>
+        <a href="#story">Experience</a>
+        <a href="#masterplan">Masterplan</a>
+        <a href="#contact" class="active">Contact</a>
+        <button class="primary-btn" onclick="scrollToSection('contact')">
+          <span>●</span> Book a walkthrough
+        </button>
+      </nav>
+    </header>
+
+    <!-- HERO (Parallax) -->
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-copy fade-in-up">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Concept demo · Mixed-use urban development
+          </div>
+          <h1>
+            A calm, cinematic web experience for
+            <span class="highlight">GabyR’s mixed-use architectural vision.</span>
+          </h1>
+          <p class="hero-subtitle">
+            This live preview shows how your residential, commercial and green spaces
+            can be presented online — as a smooth, scroll-driven story tailored to
+            investors and future residents.
+          </p>
+          <div class="hero-meta">
+            <div class="chip">
+              <span class="chip-dot"></span>
+              Focus: investor-ready, community-first narrative
+            </div>
+            <div class="chip">Built with HTML · CSS · JavaScript</div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-btn" onclick="scrollToSection('story')">
+              <span>▶</span> Preview the story flow
+            </button>
+            <button class="secondary-link" onclick="scrollToSection('blueprint')">
+              See blueprint animation
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path
+                  d="M5 15L14 6M9 5h5v5"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+          <div class="hero-note">
+            <strong>Note:</strong> This page is a demo only — real copy, images and plans
+            would be replaced with your final content.
+          </div>
+        </div>
+
+        <aside class="hero-visual">
+          <div class="parallax-layer layer-sky" data-speed="0.18"></div>
+          <div class="parallax-layer layer-city" data-speed="0.3"></div>
+          <div class="parallax-layer layer-green" data-speed="0.5"></div>
+
+          <div class="hero-overlay-card">
+            <strong>Miami Mixed-Use Concept</strong>
+            <span>Residential · Commercial · Green corridor</span>
+            <span class="hero-overlay-chip">Scroll to explore</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- BLUEPRINT (SVG Line Drawing) -->
+      <section id="blueprint" class="fade-in-up">
+        <div class="section-label">01 · Schematic layer</div>
+        <div class="section-heading-row">
+          <h2>Blueprint-style overview of the masterplan</h2>
+          <p>
+            As the user scrolls, a simplified line blueprint animates into view,
+            hinting at the underlying schematic design without overwhelming them
+            with technical detail.
+          </p>
+        </div>
+
+        <div class="blueprint-card">
+          <div class="blueprint-copy">
+            <p>
+              The blueprint animation communicates that there is a clear, intentional
+              structure behind the project — a key signal for investors. The plan
+              can be swapped with your real schematic diagrams while keeping the same
+              calm, drawn-on-scroll effect.
+            </p>
+            <p>
+              Layers for residential, retail and green spaces can be colour-coded or
+              staged as separate passes, allowing you to walk stakeholders through
+              the logic of the layout.
+            </p>
+            <div class="blueprint-meta-row">
+              <span class="blueprint-tag">SVG blueprint · Scroll-triggered</span>
+              <span class="blueprint-tag">Schematic design friendly</span>
+            </div>
+          </div>
+
+          <div class="blueprint-visual">
+            <svg
+              class="blueprint-svg"
+              viewBox="0 0 260 160"
+              aria-hidden="true"
+            >
+              <!-- Site boundary -->
+              <rect x="10" y="10" width="240" height="140" rx="4" />
+              <!-- Residential block -->
+              <rect x="20" y="25" width="110" height="55" />
+              <!-- Commercial strip -->
+              <rect x="20" y="90" width="160" height="40" />
+              <!-- Green corridor -->
+              <rect x="140" y="25" width="90" height="55" />
+              <!-- Internal lines -->
+              <path d="M20 55h110" />
+              <path d="M140 55h90" />
+              <path d="M70 25v55" />
+              <path d="M185 25v55" />
+              <path d="M100 90v40" />
+              <path d="M140 90v40" />
+            </svg>
+            <div class="blueprint-caption">
+              Line work animates as this section enters view.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY PANELS (Fade + Slide) -->
+      <section id="story" class="fade-in-up">
+        <div class="section-label">02 · Story in three beats</div>
+        <div class="section-heading-row">
+          <h2>Soft, scroll-triggered panels for the project narrative</h2>
+          <p>
+            Each section fades and gently slides into view, guiding visitors from
+            context to daily life and long-term value — without hard jumps or flashy
+            transitions.
+          </p>
+        </div>
+
+        <div class="story-grid">
+          <article class="story-panel fade-in-up">
+            <div class="story-tag">
+              <span class="dot"></span>
+              01 · Context & intent
+            </div>
+            <h3 class="story-title">Where the project sits in the city</h3>
+            <p>
+              A concise section describing the surrounding neighbourhood, connectivity
+              and why this site is primed for a mixed-use, community-focused scheme.
+            </p>
+            <div class="story-graphic"></div>
+          </article>
+
+          <article class="story-panel fade-in-up">
+            <div class="story-tag">
+              <span class="dot"></span>
+              02 · Life on site
+            </div>
+            <h3 class="story-title">How residents and visitors experience the day</h3>
+            <p>
+              A calm blend of text and visuals showing movement from homes to retail,
+              to green spaces — using simple, legible layouts for all devices.
+            </p>
+            <div class="story-graphic"></div>
+          </article>
+
+          <article class="story-panel fade-in-up">
+            <div class="story-tag">
+              <span class="dot"></span>
+              03 · Value & longevity
+            </div>
+            <h3 class="story-title">Why this scheme works for the long term</h3>
+            <p>
+              High-level metrics, sustainability focus, and phasing strategy can be
+              presented in a way that remains visual, light and easy to follow.
+            </p>
+            <div class="story-graphic"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- MASK REVEAL GALLERY -->
+      <section id="gallery" class="fade-in-up">
+        <div class="section-label">03 · Cinematic reveals</div>
+        <div class="section-heading-row">
+          <h2>Mask-based renders that gently unveil on scroll</h2>
+          <p>
+            Imagery can appear through a circular mask that expands as the user scrolls,
+            giving a subtle, premium reveal to hero renders and key perspectives.
+          </p>
+        </div>
+
+        <div class="mask-grid">
+          <div class="mask-item">
+            <div class="mask-inner"></div>
+            <div class="mask-label">Central green spine</div>
+            <p class="mask-caption">
+              A hero visual of the main green corridor connecting plazas, play areas
+              and outdoor seating.
+            </p>
+          </div>
+
+          <div class="mask-item">
+            <div class="mask-inner"></div>
+            <div class="mask-label">Retail street edge</div>
+            <p class="mask-caption">
+              A cinematic shot of the active ground-floor frontage, showing terraces,
+              cafes and entrances at eye level.
+            </p>
+          </div>
+
+          <div class="mask-item">
+            <div class="mask-inner"></div>
+            <div class="mask-label">Residential terraces</div>
+            <p class="mask-caption">
+              A view into private balconies and shared roof terraces, reinforcing the
+              residential character of the scheme.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE MASTERPLAN -->
+      <section id="masterplan" class="fade-in-up">
+        <div class="section-label">04 · Interactive masterplan</div>
+        <div class="section-heading-row">
+          <h2>Hover zones explaining each part of the mixed-use layout</h2>
+          <p>
+            As visitors hover over different areas of the plan, soft highlights and
+            tooltips reveal how residential, commercial and green layers work together.
+          </p>
+        </div>
+
+        <div class="masterplan">
+          <div class="masterplan-visual">
+            <div class="mp-grid" id="mp-grid">
+              <div
+                class="mp-zone active"
+                data-type="residential"
+                data-label="Residential courts"
+                data-title="Layered residential courtyards"
+                data-desc="A mix of medium-rise blocks organised around shared courtyards, balancing privacy with neighbourly interaction."
+              ></div>
+              <div
+                class="mp-zone"
+                data-type="green"
+                data-label="Green corridor"
+                data-title="Continuous green spine"
+                data-desc="A central landscape band connecting plazas, play areas and quieter gardens, threading through the entire development."
+              ></div>
+              <div
+                class="mp-zone"
+                data-type="commercial"
+                data-label="Retail edge"
+                data-title="Street-facing commercial edge"
+                data-desc="Ground-floor retail units with generous frontage and canopies, activating the main route and inviting footfall."
+              ></div>
+              <div
+                class="mp-zone"
+                data-type="commercial"
+                data-label="Corner anchor"
+                data-title="Anchor programme on key corner"
+                data-desc="A landmark corner element for a café, community hub or coworking space, signalling the development from afar."
+              ></div>
+              <div
+                class="mp-zone"
+                data-type="residential"
+                data-label="Townhomes"
+                data-title="Townhome frontage"
+                data-desc="Lower-scale homes creating a softer edge to the surrounding neighbourhood while maintaining density."
+              ></div>
+              <div
+                class="mp-zone"
+                data-type="green"
+                data-label="Pocket park"
+                data-title="Pocket park & play"
+                data-desc="A smaller green pocket with seating and informal play, supporting families and day-to-day outdoor use."
+              ></div>
+            </div>
+            <div class="masterplan-meta">
+              <span>Hover / tap on each zone to explore.</span>
+              <span>Residential · Commercial · Green</span>
+            </div>
+          </div>
+
+          <div class="masterplan-copy">
+            <h3>Readable at a glance, useful in a pitch</h3>
+            <p>
+              The interactive plan helps investors and future residents quickly
+              understand what happens where — without needing to zoom into complex
+              drawings.
+            </p>
+            <p>
+              Each zone description can link to deeper content, imagery or diagrams,
+              letting you keep the main page clean while still supporting more
+              technical conversations.
+            </p>
+
+            <div class="mp-detail" id="mp-detail">
+              <div class="mp-detail-label">Currently highlighted</div>
+              <div class="mp-detail-title" id="mp-title">
+                Layered residential courtyards
+              </div>
+              <div id="mp-desc">
+                A mix of medium-rise blocks organised around shared courtyards,
+                balancing privacy with neighbourly interaction.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT / CTA -->
+      <section id="contact" class="fade-in-up">
+        <div class="section-label">05 · Next steps</div>
+        <div class="section-heading-row">
+          <h2>Adapting this concept to your mixed-use development</h2>
+          <p>
+            The structure, animations and interactions you see here can be tailored
+            directly to your project — with your plans, renders and story.
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <div style="margin-bottom: 6px;">
+              <strong>
+                This demo illustrates the experience I’d build for your
+                “Architect Website Creation” brief.
+              </strong>
+            </div>
+            <div>
+              We can plug in your schematic design, visuals and key metrics, keeping
+              the same calm, scroll-driven flow aimed at investors and future residents.
+            </div>
+          </div>
+          <div class="contact-pill-row">
+            <button class="primary-btn">
+              <span>✉</span> Discuss this concept
+            </button>
+            <div class="contact-pill">
+              <span>Implementation:</span>
+              <span>HTML · CSS · JS · Responsive</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Demo experience for GabyR · Designed & built as a showcase. ©
+      <span id="year"></span>
+    </footer>
+  </div>
+
+  <script>
+    // Smooth scroll
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top + window.scrollY - 70;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+
+    // Nav active state
+    const navLinks = document.querySelectorAll("nav a[href^='#']");
+    const sections = Array.from(navLinks).map(link =>
+      document.querySelector(link.getAttribute("href"))
+    );
+
+    function updateActiveNav() {
+      let index = sections.length - 1;
+      for (let i = 0; i < sections.length; i++) {
+        const rect = sections[i].getBoundingClientRect();
+        if (rect.top <= 90) index = i;
+      }
+      navLinks.forEach((link, i) =>
+        link.classList.toggle("active", i === index)
+      );
+    }
+
+    window.addEventListener("scroll", updateActiveNav);
+    updateActiveNav();
+
+    // Parallax layers
+    const layers = document.querySelectorAll(".parallax-layer");
+    function handleParallax() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      layers.forEach(layer => {
+        const speed = parseFloat(layer.dataset.speed || "0");
+        const translateY = scrollY * speed * 0.5;
+        layer.style.transform = `translateY(${translateY}px)`;
+      });
+    }
+    window.addEventListener("scroll", handleParallax);
+
+    // IntersectionObserver for fade-in + blueprint + mask
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            if (entry.target.classList.contains("blueprint-svg")) {
+              entry.target.classList.add("draw");
+            }
+            if (entry.target.classList.contains("mask-item")) {
+              entry.target.classList.add("visible");
+            }
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    document
+      .querySelectorAll(".fade-in-up, .blueprint-svg, .mask-item")
+      .forEach(el => observer.observe(el));
+
+    // Interactive masterplan detail
+    const mpGrid = document.getElementById("mp-grid");
+    const mpTitle = document.getElementById("mp-title");
+    const mpDesc = document.getElementById("mp-desc");
+
+    if (mpGrid) {
+      mpGrid.addEventListener("mouseover", event => {
+        const zone = event.target.closest(".mp-zone");
+        if (!zone) return;
+        mpGrid.querySelectorAll(".mp-zone").forEach(z => z.classList.remove("active"));
+        zone.classList.add("active");
+        mpTitle.textContent = zone.dataset.title || "";
+        mpDesc.textContent = zone.dataset.desc || "";
+      });
+
+      // Also support focus / keyboard
+      mpGrid.querySelectorAll(".mp-zone").forEach(zone => {
+        zone.tabIndex = 0;
+        zone.addEventListener("focus", () => {
+          mpGrid
+            .querySelectorAll(".mp-zone")
+            .forEach(z => z.classList.remove("active"));
+          zone.classList.add("active");
+          mpTitle.textContent = zone.dataset.title || "";
+          mpDesc.textContent = zone.dataset.desc || "";
+        });
+      });
+    }
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
